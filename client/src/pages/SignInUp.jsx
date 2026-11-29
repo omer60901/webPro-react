@@ -4,15 +4,15 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import '../styles/sign-in-up.css';
 
-function SocialIcons({ onGoogle }) {
+function SocialIcons({ onGoogle, show, text }) {
   return (
     <div className="social-icons">
-      {import.meta.env.VITE_GOOGLE_CLIENT_ID ? (
+      {!show ? null : import.meta.env.VITE_GOOGLE_CLIENT_ID ? (
         <GoogleLogin
           onSuccess={onGoogle}
           onError={() => console.error('Google login failed')}
-          type="icon"
-          shape="square"
+          text={text}
+          width="240"
         />
       ) : (
         <span title="Set VITE_GOOGLE_CLIENT_ID to enable Google login">Google login not configured</span>
@@ -69,7 +69,7 @@ export default function SignInUp() {
         <div className="form-container sign-up">
           <form onSubmit={handleSignUp}>
             <h1>Create Account</h1>
-            <SocialIcons onGoogle={handleGoogle} />
+            <SocialIcons onGoogle={handleGoogle} show={active} text="signup_with" />
             <div>
               <span>or use your email for registration</span>
               <input type="text" placeholder="Name" value={signUp.username}
@@ -86,7 +86,7 @@ export default function SignInUp() {
         <div className="form-container sign-in">
           <form onSubmit={handleSignIn}>
             <h1>Sign In</h1>
-            <SocialIcons onGoogle={handleGoogle} />
+            <SocialIcons onGoogle={handleGoogle} show={!active} text="signin_with" />
             <div>
               <span>or use your email password</span>
               <input type="email" placeholder="Email" value={signIn.email}
