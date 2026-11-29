@@ -10,15 +10,18 @@ const orderRoutes = require('./order/orderRoutes');
 
 const app = express();
 
-mongoose.connect(process.env.MONGO_URI)
-.then(()=>{
-    console.log("DB is live");
-})
-.catch((err)=>{
-    console.log("DB conection trouble:" + err);
-})
-
-
+function connectDB() {
+    mongoose.connect(process.env.MONGO_URI)
+    .then(()=>{
+        console.log("DB is live");
+    })
+    .catch((err)=>{
+        console.log("DB conection trouble:" + err);
+        console.log("Retrying in 10 seconds...");
+        setTimeout(connectDB, 10000);
+    });
+}
+connectDB();
 
 app.use(cors())
 app.use(express.json()); 
